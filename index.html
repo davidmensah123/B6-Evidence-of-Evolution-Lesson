@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence of Evolution - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #3b82f6;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="space-x-6 text-sm font-medium hidden md:flex">
+                <a href="#fossils" class="text-slate-600 hover:text-blue-600">Fossils</a>
+                <a href="#horse" class="text-slate-600 hover:text-blue-600">Horse</a>
+                <a href="#tree" class="text-slate-600 hover:text-blue-600">Evolutionary Tree</a>
+                <a href="#antibiotic" class="text-slate-600 hover:text-blue-600">Resistance</a>
+                <a href="#extinction" class="text-slate-600 hover:text-blue-600">Extinction</a>
+                <a href="#progress-check" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700">Progress Check</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 text-center gradient-header border-b border-slate-200">
+        <h1 class="text-[32px] font-extrabold mb-6 text-slate-900">
+            Evidence of Evolution
+        </h1>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-8">
+            Evolution by natural selection is the dominant theory. Characteristics are passed to offspring through genes.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 w-48 text-left shadow-sm">
+                <h3 class="text-blue-600 font-bold mb-1">Objective 1</h3>
+                <p class="text-xs text-slate-500">Describe fossil evidence and the record gaps.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 w-48 text-left shadow-sm">
+                <h3 class="text-emerald-600 font-bold mb-1">Objective 2</h3>
+                <p class="text-xs text-slate-500">Explain extinction factors and biodiversity.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 w-48 text-left shadow-sm">
+                <h3 class="text-purple-600 font-bold mb-1">Objective 3</h3>
+                <p class="text-xs text-slate-500">Understand MRSA and resistance strains.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-16 space-y-32">
+
+        <!-- Section: Fossils -->
+        <section id="fossils" class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6 text-slate-900 flex items-center">
+                    <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-4">🦴</span>
+                    Fossils and Traces
+                </h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    Fossils are remains of dead organisms from millions of years ago found in rocks. Further evidence is provided by <strong>fossil footprints</strong>.
+                </p>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg bg-blue-50 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-700">Preservation Conditions</h4>
+                        <p class="text-sm text-slate-600">Occurs when decay conditions (warmth, water, oxygen) are absent—found in peat bogs, amber, and ice.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-blue-50 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-700">Mineralisation</h4>
+                        <p class="text-sm text-slate-600">Hard parts (bones/shells) that do not easily decay are replaced by minerals over time.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-blue-50 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-700">Preserved Traces</h4>
+                        <p class="text-sm text-slate-600">Footprints, burrows, and rootlet traces left behind by living organisms.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-3">Why are there gaps in the record?</h4>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                        <li>Early life-forms were <strong>soft-bodied</strong> and left few traces.</li>
+                        <li>Traces were destroyed by <strong>geological activities</strong>.</li>
+                        <li>Fossilisation is biased towards specific environments.</li>
+                        <li>Conditions for fossilisation are <strong>rare</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-slate-100 rounded-3xl p-8 border border-slate-200 flex flex-col items-center">
+                    <h3 class="font-bold text-slate-800 mb-4">Living Fossils</h3>
+                    <p class="text-sm text-slate-600 text-center mb-6">Some organisms have not evolved much over millions of years because they are well-adapted or have long lifespans.</p>
+                    <div class="grid grid-cols-2 gap-4 w-full">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                            <span class="text-3xl block">🦈</span>
+                            <span class="text-xs font-bold">Globin Shark</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                            <span class="text-3xl block">🦀</span>
+                            <span class="text-xs font-bold">Horseshoe Crab</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                            <span class="text-3xl block">🪳</span>
+                            <span class="text-xs font-bold">Cockroach</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                            <span class="text-3xl block">🐟</span>
+                            <span class="text-xs font-bold">Lung Fish</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Horse Evolution -->
+        <section id="horse" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4 text-slate-900">Evolution of the Modern Horse</h2>
+                <p class="text-slate-600">The fossil record shows a clear progression in size and anatomy.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <button onclick="showHorseDetails('eohippus')" class="card p-6 rounded-2xl text-left hover:border-blue-500 group">
+                    <div class="h-16 flex items-center justify-center mb-4 text-4xl">🐕</div>
+                    <h3 class="font-bold text-slate-900">Eohippus</h3>
+                    <p class="text-xs text-blue-600 font-semibold">40m Years Ago</p>
+                    <p class="text-xs text-slate-500 mt-2">Small, fox-like size.</p>
+                </button>
+                <button onclick="showHorseDetails('mesohippus')" class="card p-6 rounded-2xl text-left hover:border-blue-500">
+                    <div class="h-16 flex items-center justify-center mb-4 text-5xl">🦌</div>
+                    <h3 class="font-bold text-slate-900">Mesohippus</h3>
+                    <p class="text-xs text-blue-600 font-semibold">30m Years Ago</p>
+                    <p class="text-xs text-slate-500 mt-2">Slightly larger.</p>
+                </button>
+                <button onclick="showHorseDetails('merychippus')" class="card p-6 rounded-2xl text-left hover:border-blue-500">
+                    <div class="h-16 flex items-center justify-center mb-4 text-5xl">🐴</div>
+                    <h3 class="font-bold text-slate-900">Merychippus</h3>
+                    <p class="text-xs text-blue-600 font-semibold">15m Years Ago</p>
+                    <p class="text-xs text-slate-500 mt-2">Larger structure.</p>
+                </button>
+                <button onclick="showHorseDetails('equus')" class="card p-6 rounded-2xl text-left hover:border-blue-500">
+                    <div class="h-16 flex items-center justify-center mb-4 text-6xl">🐎</div>
+                    <h3 class="font-bold text-slate-900">Equus</h3>
+                    <p class="text-xs text-blue-600 font-semibold">2m Years Ago</p>
+                    <p class="text-xs text-slate-500 mt-2">Modern horse size.</p>
+                </button>
+            </div>
+
+            <div id="horse-detail" class="bg-blue-50 border border-blue-200 rounded-3xl p-8 text-center min-h-[200px] flex items-center justify-center">
+                <p class="text-blue-600 font-medium">Click a prehistoric ancestor to explore its specific evolutionary adaptations.</p>
+            </div>
+        </section>
+
+        <!-- Section: Evolutionary Tree -->
+        <section id="tree" class="bg-slate-50 rounded-3xl p-12 border border-slate-200">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-slate-900">Evolutionary Trees</h2>
+                    <p class="text-slate-700 mb-6 leading-relaxed">
+                        Used to represent the relationship between organisms.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                            <p class="text-sm text-slate-600">The further an organism is up the tree, the more recently it branched from other species.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                            <p class="text-sm text-slate-600">Species that are closely related are closer on the evolutionary tree.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 flex-shrink-0 flex items-center justify-center">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            </div>
+                            <p class="text-sm text-slate-600">Where there is a branch on the tree, <strong>speciation</strong> has taken place.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 p-6 bg-white rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-4">Progress Check: Primates</h4>
+                        <p class="text-sm text-slate-600 mb-4 italic">Refer to the tree and answer:</p>
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <p class="text-sm font-bold text-slate-800">1. Which primate evolved first?</p>
+                                <input type="text" id="ansP1" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter answer...">
+                                <div id="feedbackP1" class="hidden p-3 rounded-lg text-xs"></div>
+                                <button onclick="checkPrimate(1)" class="text-xs bg-blue-600 text-white px-4 py-1.5 rounded-md hover:bg-blue-700 font-bold transition">Check Answer</button>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-sm font-bold text-slate-800">2. Which two primates evolved recently from the same common ancestors as humans?</p>
+                                <input type="text" id="ansP2" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter two primates...">
+                                <div id="feedbackP2" class="hidden p-3 rounded-lg text-xs"></div>
+                                <button onclick="checkPrimate(2)" class="text-xs bg-blue-600 text-white px-4 py-1.5 rounded-md hover:bg-blue-700 font-bold transition">Check Answer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-center font-bold text-slate-400 text-xs uppercase tracking-widest mb-6">Primate Evolutionary Tree</h3>
+                    <div class="flex flex-col items-center space-y-2">
+                        <div class="flex justify-between w-full max-w-xs text-[10px] font-bold text-slate-700">
+                            <span>Chimpanzee</span>
+                            <span>Human</span>
+                            <span>Gorilla</span>
+                        </div>
+                        <div class="w-full max-w-xs flex justify-around">
+                            <div class="h-4 w-px bg-slate-300"></div>
+                            <div class="h-4 w-px bg-slate-300"></div>
+                            <div class="h-4 w-px bg-slate-300"></div>
+                        </div>
+                        <div class="w-full max-w-xs border-t border-slate-300 h-2"></div>
+                        
+                        <div class="flex justify-around w-full max-w-[280px]">
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] font-bold text-slate-400">Orangutan</span>
+                                <div class="h-4 w-px bg-slate-300"></div>
+                            </div>
+                            <div class="h-4 w-px bg-slate-300"></div>
+                        </div>
+                        <div class="w-full max-w-[280px] border-t border-slate-300 h-2"></div>
+
+                        <div class="flex justify-around w-full max-w-[240px]">
+                             <div class="flex flex-col items-center">
+                                <span class="text-[10px] font-bold text-slate-400">Old World Monkey</span>
+                                <div class="h-4 w-px bg-slate-300"></div>
+                            </div>
+                            <div class="h-4 w-px bg-slate-300"></div>
+                        </div>
+                        <div class="w-full max-w-[240px] border-t border-slate-300 h-2"></div>
+
+                        <div class="flex justify-around w-full max-w-[200px]">
+                             <div class="flex flex-col items-center">
+                                <span class="text-[10px] font-bold text-slate-400">New World Monkey</span>
+                                <div class="h-4 w-px bg-slate-300"></div>
+                            </div>
+                            <div class="h-4 w-px bg-slate-300"></div>
+                        </div>
+                        <div class="w-full max-w-[200px] border-t border-slate-300 h-2"></div>
+
+                        <div class="flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-slate-900 p-1 bg-blue-100 rounded">Lemur</span>
+                            <div class="h-8 w-px bg-slate-300 border-dashed border-l"></div>
+                            <span class="text-[9px] text-slate-400 font-bold">Ancestral Prosimians</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Antibiotic Resistance -->
+        <section id="antibiotic" class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="p-8 bg-red-50 rounded-3xl border border-red-100 flex flex-col items-center">
+                    <div class="w-48 h-48 rounded-full bg-white border-4 border-red-200 flex items-center justify-center relative shadow-inner">
+                        <span class="text-7xl">🦠</span>
+                        <div class="absolute -top-2 -right-2 bg-yellow-400 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl border-2 border-white shadow">!</div>
+                    </div>
+                    <p class="mt-6 text-sm text-red-800 font-bold uppercase tracking-widest">Resistant Strain (MRSA)</p>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-3xl font-bold mb-6 text-slate-900">Antibiotic Resistance</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    The emergence of resistant bacteria is direct evidence of evolution. <strong>Random mutations</strong> caused by natural selection allow some bacteria to survive.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 text-white flex-shrink-0 flex items-center justify-center font-bold">1</div>
+                        <p class="text-sm text-slate-600"><strong class="text-slate-900">Mutation:</strong> A random change in DNA creates a bacterium resistant to methicillin.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 text-white flex-shrink-0 flex items-center justify-center font-bold">2</div>
+                        <p class="text-sm text-slate-600"><strong class="text-slate-900">Selection:</strong> Antibiotics kill non-resistant bacteria, but the mutant survives.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 text-white flex-shrink-0 flex items-center justify-center font-bold">3</div>
+                        <p class="text-sm text-slate-600"><strong class="text-slate-900">Spread:</strong> The mutant reproduces via binary fission, spreading the resistant strain.</p>
+                    </div>
+                </div>
+                <div class="mt-8 p-6 bg-emerald-50 rounded-2xl border border-emerald-100">
+                    <h4 class="font-bold text-emerald-800 mb-3">Reduction Strategies:</h4>
+                    <ul class="text-xs text-emerald-700 space-y-2">
+                        <li>• Doctors should not prescribe for non-serious or viral diseases.</li>
+                        <li>• Patients must complete the full course of medication.</li>
+                        <li>• Restricted use of antibiotics in agriculture.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Extinction -->
+        <section id="extinction" class="bg-slate-50 rounded-3xl p-12 border border-slate-200">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-slate-900">Extinction Factors</h2>
+                    <p class="text-slate-700 mb-8">
+                        Extinction occurs when there are no remaining individuals. Organisms less adapted to their environment are less likely to survive.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-red-600 font-bold text-sm mb-3">Causes</h5>
+                            <ul class="text-xs space-y-2 text-slate-600 font-medium">
+                                <li>• Pollution & Climate Change</li>
+                                <li>• Habitat Destruction</li>
+                                <li>• Outbreak of Disease</li>
+                                <li>• New Predators/Competitors</li>
+                                <li>• Overhunting</li>
+                                <li>• Inbreeding</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-emerald-600 font-bold text-sm mb-3">Lost Species</h5>
+                            <ul class="text-xs space-y-2 text-slate-600 font-medium">
+                                <li>• Woolly Mammoth</li>
+                                <li>• Tasmanian Tiger</li>
+                                <li>• Golden Toad</li>
+                                <li>• Saber-toothed Tiger</li>
+                                <li>• Passenger Pigeon</li>
+                                <li>• Ground Sloth</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-center">
+                    <h4 class="text-xl font-bold text-slate-800 mb-4">Preventing Extinction</h4>
+                    <p class="text-sm text-slate-600 mb-4">Loss of biodiversity affects ecosystem stability. <strong>Endangered species</strong> (like the <span class="text-blue-600 font-semibold">Bald eagle</span> and <span class="text-blue-600 font-semibold">Grizzly bear</span>) are at risk but can be saved.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="text-2xl">🦅</span>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-semibold">Conservation Programmes</span>
+                                <span class="text-[10px] text-slate-500">Breeding endangered species in captivity</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="text-2xl">♻️</span>
+                            <span class="text-sm font-semibold">Reuse and Recycle</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="text-2xl">🚜</span>
+                            <span class="text-sm font-semibold">Reduce Pesticides/Fertilisers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Progress Check -->
+        <section id="progress-check" class="bg-white rounded-3xl p-12 border border-slate-200 shadow-sm">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900">Progress Check</h2>
+            <p class="text-slate-600 mb-8 italic">Type your answers in the boxes below and click "Check Answer" for feedback.</p>
+            
+            <div class="space-y-10">
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">1. What is a fossil?</p>
+                    <textarea id="ans1" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter your definition..."></textarea>
+                    <div id="feedback1" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(1)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">2. State three ways fossils can be formed?</p>
+                    <textarea id="ans2" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="List three ways..."></textarea>
+                    <div id="feedback2" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(2)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">3. Explain the changes in the bones of the feet of the horses over the past 50 million years.</p>
+                    <textarea id="ans3" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Explain the anatomical changes..."></textarea>
+                    <div id="feedback3" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(3)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">4. State three ways to prevent the evolution of antibiotic resistant bacteria.</p>
+                    <textarea id="ans4" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="List three prevention methods..."></textarea>
+                    <div id="feedback4" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(4)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">5. Describe the difference between an extinct and endangered species. (2 marks)</p>
+                    <textarea id="ans5" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Describe both terms..."></textarea>
+                    <div id="feedback5" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(5)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-slate-800">7. State three factors that contribute to the extinction of species.</p>
+                    <textarea id="ans7" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="List three factors..."></textarea>
+                    <div id="feedback7" class="hidden p-4 rounded-xl text-sm"></div>
+                    <button onclick="checkQuestion(7)" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-bold transition">Check Answer</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-50 py-16 border-t border-slate-200 text-center">
+        <p class="text-slate-500 text-sm">Interactive Evidence of Evolution Lesson Module</p>
+    </footer>
+
+    <script>
+        const horseData = {
+            eohippus: {
+                title: "Eohippus (40m Years Ago)",
+                desc: "Small size (fox-like). Had <strong>four well-spread toes</strong> for walking on soft ground in swampy habitats. Simple teeth for soft vegetation.",
+                icon: "🐕"
+            },
+            mesohippus: {
+                title: "Mesohippus (30m Years Ago)",
+                desc: "Slightly larger. Three toes with a slightly prominent middle one for moving on drier grounds. Developed slightly thicker fur.",
+                icon: "🦌"
+            },
+            merychippus: {
+                title: "Merychippus (15m Years Ago)",
+                desc: "Even larger. Foot structure walked mainly on an enlarged middle toe for speed. Developed thicker fur and a longer tail.",
+                icon: "🐴"
+            },
+            equus: {
+                title: "Equus (2m Years Ago - Modern)",
+                desc: "Largest in lineage. <strong>One toe formed on the hoof</strong> to balance its mass and for increased speed. Very thick/long fur for diverse climates.",
+                icon: "🐎"
+            }
+        };
+
+        function showHorseDetails(key) {
+            const data = horseData[key];
+            const detailDiv = document.getElementById('horse-detail');
+            detailDiv.innerHTML = `
+                <div class="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div class="text-7xl mb-4">${data.icon}</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">${data.title}</h3>
+                    <p class="max-w-lg mx-auto text-slate-600 leading-relaxed">${data.desc}</p>
+                </div>
+            `;
+        }
+
+        function checkQuestion(id) {
+            const val = document.getElementById('ans' + id).value.toLowerCase();
+            const feedback = document.getElementById('feedback' + id);
+            feedback.classList.remove('hidden', 'bg-blue-50', 'bg-emerald-50', 'bg-red-50');
+            
+            let isCorrect = false;
+            let modelAns = "";
+
+            if (id === 1) {
+                isCorrect = val.includes('remains') && (val.includes('dead') || val.includes('organism'));
+                modelAns = "Model Answer: Fossils are the remains of dead organisms from millions of years ago found in rocks.";
+            } else if (id === 2) {
+                const count = (val.match(/amber|ice|peat|mineral|trace|footprint|burrow/g) || []).length;
+                isCorrect = count >= 3;
+                modelAns = "Model Answer: 1. Preserved in amber/ice/peat. 2. Parts replaced by minerals. 3. Preserved traces like footprints or burrows.";
+            } else if (id === 3) {
+                isCorrect = (val.includes('toe') || val.includes('toes')) && (val.includes('fewer') || val.includes('hoof') || val.includes('one'));
+                modelAns = "Model Answer: The horse evolved from having four spread toes for soft ground to a single hard hoof for speed and balance on hard ground.";
+            } else if (id === 4) {
+                isCorrect = (val.includes('complete') && val.includes('course')) || val.includes('viral') || val.includes('agriculture');
+                modelAns = "Model Answer: 1. Complete medication courses. 2. Don't prescribe for viral diseases. 3. Restrict agricultural use.";
+            } else if (id === 5) {
+                isCorrect = (val.includes('alive') || val.includes('remaining')) && (val.includes('risk') || val.includes('disappear'));
+                modelAns = "Model Answer: Extinct means no individuals remain alive. Endangered means the species is at high risk of becoming extinct.";
+            } else if (id === 7) {
+                const count = (val.match(/climate|pollution|habitat|disease|predator|hunting/g) || []).length;
+                isCorrect = count >= 2;
+                modelAns = "Model Answer: Factors include climate change, habitat destruction, disease, new predators, or overhunting.";
+            }
+
+            if (isCorrect) {
+                feedback.innerHTML = `<p class="font-bold text-emerald-700">Excellent!</p><p class="text-emerald-600">${modelAns}</p>`;
+                feedback.classList.add('bg-emerald-50');
+            } else {
+                feedback.innerHTML = `<p class="font-bold text-blue-700">Review the model answer:</p><p class="text-blue-600">${modelAns}</p>`;
+                feedback.classList.add('bg-blue-50');
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        function checkPrimate(id) {
+            const val = document.getElementById('ansP' + id).value.toLowerCase();
+            const feedback = document.getElementById('feedbackP' + id);
+            feedback.classList.remove('hidden', 'bg-blue-50', 'bg-emerald-50');
+            
+            let isCorrect = false;
+            let modelAns = "";
+
+            if (id === 1) {
+                isCorrect = val.includes('lemur');
+                modelAns = "Model Answer: The Lemur evolved first.";
+            } else if (id === 2) {
+                isCorrect = val.includes('chimpanzee') && val.includes('gorilla');
+                modelAns = "Model Answer: Chimpanzee and Gorilla.";
+            }
+
+            if (isCorrect) {
+                feedback.innerHTML = `<p class="font-bold text-emerald-700">Correct!</p><p class="text-emerald-600">${modelAns}</p>`;
+                feedback.classList.add('bg-emerald-50');
+            } else {
+                feedback.innerHTML = `<p class="font-bold text-blue-700">Model answer:</p><p class="text-blue-600">${modelAns}</p>`;
+                feedback.classList.add('bg-blue-50');
+            }
+            feedback.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
